@@ -1,5 +1,26 @@
 # STATUS — Visor de Videos
 
+## Punto de retomada — Visor Galería y Detalle (2026-12-19)
+
+**Versiones.** `main` conserva la línea histórica de Beta 7. Para retomar este trabajo partir de [Beta 9 · B9.9](https://github.com/marcossfregola/visor-videos/tree/6181a305c31601f3aae0fb40d2d0fecb5b159ae5), confirmada en `beta9` y `v9.0-beta`. La **Prueba R2** es una variante experimental de esa base: en la PC de desarrollo, el acceso **Visor de Videos - Prueba** muestra **Prueba R2** al pie. El acceso habitual y la Beta 9 original siguen intactos.
+
+### Diseño y cambios que están disponibles
+
+- **Galería** prioriza el video, los fotogramas y los fragmentos por encima de los controles. **Filas anchas** es el modo inicial, un video por fila y a todo el ancho; **Cuadrícula** es la alternativa compacta. Rueda para recorrer, puntero para previsualizar sin abrir, conservación de carpeta, búsqueda y ubicación al alternar o al volver de Detalle. El visor recuerda el modo elegido.
+- **Detalle** es una vista separada y amplia para reproducir el seleccionado y marcar el inicio y fin de un segmento. Las funciones existentes de renombrado, movimiento y exportación no se rediseñaron.
+- **R2** corrige dos problemas observados: al expandir, las miniaturas se comprimían en la misma altura; en Cuadrícula sólo se veía parte de las imágenes. Ahora la expansión deja intacta la tira y agrega el desarrollo debajo, desplazando la fila siguiente. Las miniaturas en Cuadrícula se ven completas aun colapsadas, con controles sin superposición; la tarjeta expandida ocupa todo el ancho.
+- La clasificación existente por colores personalizables se aplica a **marcadores y segmentos**, no al video entero. **Favoritos, categorías por video, Recientes y Para revisar** no se implementaron. Reordenar botones y mejorar la gestión de miniaturas son propuestas, no cambios de este corte.
+
+### Evidencia y cómo continuar
+
+La prueba inicial se verificó con 16 clips sintéticos. Se probó la rueda, vista previa con el puntero, reproducción en Detalle, marcado de un tramo y retorno a la galería. Con R2 se verificaron geometría en ambos modos, expandir/colapsar, relación de aspecto y controles sin superposición. No se probó R2 sobre un catálogo personal grande ni se publicó un instalador nuevo.
+
+En el cotejo del 19/12, los 27 módulos Python base presentes en la copia de prueba coincidieron con B9.9, ignorando sólo diferencias de fin de línea. Se preservó la [fuente exacta de R2](https://github.com/marcossfregola/visor-videos/blob/f94aa25c495eb49ca4afea069a7c7709220b0be2/prototipos/galeria_r2/visor_prueba.py) en `review/visor-galeria-r2-20261219`, rama nacida de B9.9. Es código de prototipo, no una nueva versión estable. Para reproducir, usar una copia independiente de B9.9 y colocar el archivo R2 junto a `visor_videos.py`; usar Python 3.13, PySide6, FFmpeg/FFprobe y una base, configuración, cache y medios de prueba separados. No sustituir el acceso habitual ni ejecutar contra el catálogo real. No se publicaron bases, cache, miniaturas, videos, configuraciones personales, lanzadores locales ni respaldos.
+
+Siguiente paso: probar ambas vistas con una carpeta grande, midiendo fluidez de rueda/puntero, expansión, retorno desde Detalle y miniaturas pendientes o en blanco a densidades altas. Después decidir la integración de R2 y prioridades; no dar por aprobadas funciones nuevas.
+
+## Antecedente de `main` — línea Beta 7
+
 ## Fase actual
 
 **Beta 7 — B7.13 cerrada y publicada.**
